@@ -399,23 +399,17 @@ function wheelViewModel(manifest, title, name, side, position, force) {
 ko.bindingHandlers.slider = {
   init: function (element, valueAccessor, allBindingsAccessor) {
     var options = allBindingsAccessor().sliderOptions || {};
-    $(element).slider(options);
-    ko.utils.registerEventHandler(element, "slidechange", function (event, ui) {
-        var observable = valueAccessor();
-        observable(ui.value);
-    });
-    ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
-        $(element).slider("destroy");
-    });
-    ko.utils.registerEventHandler(element, "slide", function (event, ui) {
-        var observable = valueAccessor();
-        observable(ui.value);
+    element.min = options.min;
+    element.max = options.max;
+    element.step = options.step;
+    ko.utils.registerEventHandler(element, "input", function () {
+        valueAccessor()(parseFloat(element.value));
     });
   },
   update: function (element, valueAccessor) {
     var value = ko.utils.unwrapObservable(valueAccessor());
     if (isNaN(value)) value = 0;
-    $(element).slider("value", value);
+    element.value = value;
   }
 };
 
@@ -451,6 +445,6 @@ function fraction (value) {
     return value;    
 }
 
-$(document).ready(function() {
+document.addEventListener("DOMContentLoaded", function() {
         ko.applyBindings(new weightPlacementViewModel());
 });

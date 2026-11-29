@@ -1,13 +1,8 @@
 <html>
 <head>
-<!-- http://jsfiddle.net/minionsracing/UUnT5/embedded/result/ -->
-
-<script type='text/javascript' src="https://code.jquery.com/jquery-1.9.1.js"></script>
-<script type='text/javascript' src="https://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
-<script type='text/javascript' src="https://knockoutjs.com/downloads/knockout-2.3.0.js"></script>
+<script type='text/javascript' src="vendor/knockout-2.3.0.js"></script>
 <script type='text/javascript' src="code.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="http://code.jquery.com/ui/1.9.2/themes/base/jquery-ui.css">
 </head>
 <body>
 <h1>COM Visualizer</h1>
@@ -31,7 +26,7 @@
         </div>
         <div class="row">
             <div class="label">wheel width</div>
-            <div class="slider" data-bind="slider: car.attemptedWheelWidth, sliderOptions: {min: 1, max: 7.5, range: 'min', step: 0.1}"></div> 
+            <input type="range" class="slider" data-bind="slider: car.attemptedWheelWidth, sliderOptions: {min: 1, max: 7.5, step: 0.1}" />
             <input data-bind="value: car.wheelWidth, visible: car.wheelWidthEdit, hasFocus: car.wheelWidthEdit, returnKey: function () {}" />
             <div class="resultHint" data-bind="visible: !car.wheelWidthEdit(), click: car.wheelWidthEditClick">
                 <span data-bind="text: car.wheelWidth()"></span> mm
@@ -48,7 +43,7 @@
         </div>
         <div class="row">
             <div class="label">wheel base</div>        
-            <div class="slider" data-bind="slider: $parent.car.wheelBaseSlider, sliderOptions: {min: 0, max: 80000, range: 'min', step: 156.25}"></div> 
+            <input type="range" class="slider" data-bind="slider: $parent.car.wheelBaseSlider, sliderOptions: {min: 0, max: 80000, step: 156.25}" />
             <input data-bind="value: $parent.car.wheelBase, visible: $parent.car.wheelBaseEdit, hasFocus: $parent.car.wheelBaseEdit, returnKey: function () {}" />
             <div class="resultHint" data-bind="visible: !$parent.car.wheelBaseEdit(), click: $parent.car.wheelBaseEditClick">
                 <span data-bind="text: $parent.car.wheelBaseFraction()"></span> in
@@ -58,7 +53,7 @@
         <!-- ko if: wheel.name != 'DFW' -->
         <div class="row">
             <div class="label">position</div>
-            <div class="slider" data-bind="slider: attemptedSliderPosition, sliderOptions: {min: 0, max: 70000, range: 'min', step: 156.25}"></div> 
+            <input type="range" class="slider" data-bind="slider: attemptedSliderPosition, sliderOptions: {min: 0, max: 70000, step: 156.25}" />
             <input data-bind="value: attemptedPosition, visible: positionEdit, hasFocus: positionEdit, returnKey: function () {}" />
             <div class="resultHint" data-bind="visible: !positionEdit(), click: positionEditClick">
                 <span data-bind="text: wheel.positionFraction()"></span> in
@@ -67,7 +62,7 @@
         <!-- /ko -->
         <div class="row">
             <div class="label">offset</div>
-            <div class="slider" data-bind="slider: attemptedContactOffset, sliderOptions: {min: -0.3, max: 0.3, range: 'min', step: 0.01}"></div>
+            <input type="range" class="slider" data-bind="slider: attemptedContactOffset, sliderOptions: {min: -0.3, max: 0.3, step: 0.01}" />
             <input data-bind="value: attemptedContactOffset, visible: offsetEdit, hasFocus: offsetEdit, returnKey: function () {}" />
             <div class="resultHint" data-bind="visible: !offsetEdit(), click: offsetEditClick">
                 <span data-bind="text: wheel.contactOffset()"></span> in
@@ -76,10 +71,10 @@
         <div class="row">
             <div class="label">weight on scale</div>
             <!-- ko if: $parent.weightUnits() == 'oz' -->
-            <div class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 6, range: 'min', step: 0.01}"></div> 
+            <input type="range" class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 6, step: 0.01}" />
             <!-- /ko -->
             <!-- ko if: $parent.weightUnits() == 'g' -->
-            <div class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 173, range: 'min', step: 0.01}"></div> 
+            <input type="range" class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 173, step: 0.01}" />
             <!-- /ko -->
             <input data-bind="value: attemptedForce, visible: forceEdit, hasFocus: forceEdit, returnKey: function () {}" />
             <div class="resultHint" data-bind="visible: !forceEdit(), click: forceEditClick">
