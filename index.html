@@ -1,0 +1,128 @@
+<html>
+<head>
+<!-- http://jsfiddle.net/minionsracing/UUnT5/embedded/result/ -->
+
+<script type='text/javascript' src="https://code.jquery.com/jquery-1.9.1.js"></script>
+<script type='text/javascript' src="https://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+<script type='text/javascript' src="https://knockoutjs.com/downloads/knockout-2.3.0.js"></script>
+<script type='text/javascript' src="code.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.9.2/themes/base/jquery-ui.css">
+</head>
+<body>
+<h1>COM Visualizer</h1>
+<div class="weightPlacement">
+    <div class="carInput">
+        <div class="row">
+            <div class="label">units</div>
+            <select data-bind="options: ['g','oz'], value: changeWeightUnits"></select>
+        </div>
+        <div class="row">
+            <div class="title">Car body</div>
+        </div>
+        <div class="row">
+            <div class="label">width</div>
+            <input data-bind="value: car.body.attemptedWidth, valueUpdate: 'afterkeydown', returnKey: function () {}" /> in</div>
+        <div class="row">
+            <div class="label">length</div>
+            <input data-bind="value: car.body.attemptedHeight, valueUpdate: 'afterkeydown', returnKey: function () {}" /> in</div>
+        <div class="row">
+            <div class="title">Wheels</div>
+        </div>
+        <div class="row">
+            <div class="label">wheel width</div>
+            <div class="slider" data-bind="slider: car.attemptedWheelWidth, sliderOptions: {min: 1, max: 7.5, range: 'min', step: 0.1}"></div> 
+            <input data-bind="value: car.wheelWidth, visible: car.wheelWidthEdit, hasFocus: car.wheelWidthEdit, returnKey: function () {}" />
+            <div class="resultHint" data-bind="visible: !car.wheelWidthEdit(), click: car.wheelWidthEditClick">
+                <span data-bind="text: car.wheelWidth()"></span> mm
+            </div>
+        </div>
+        <!-- ko foreach: { data: car.wheels, as: 'wheel' } -->
+        <div class="row">
+            <div class="title" data-bind="text: wheel.title"></div>
+        </div>
+        <!-- ko if: wheel.name == 'DFW' -->
+        <div class="row">
+            <div class="label">side</div>
+            <select data-bind="options: ['left','right'], value: wheel.side">        </select>
+        </div>
+        <div class="row">
+            <div class="label">wheel base</div>        
+            <div class="slider" data-bind="slider: $parent.car.wheelBaseSlider, sliderOptions: {min: 0, max: 80000, range: 'min', step: 156.25}"></div> 
+            <input data-bind="value: $parent.car.wheelBase, visible: $parent.car.wheelBaseEdit, hasFocus: $parent.car.wheelBaseEdit, returnKey: function () {}" />
+            <div class="resultHint" data-bind="visible: !$parent.car.wheelBaseEdit(), click: $parent.car.wheelBaseEditClick">
+                <span data-bind="text: $parent.car.wheelBaseFraction()"></span> in
+            </div>
+        </div>
+        <!-- /ko -->
+        <!-- ko if: wheel.name != 'DFW' -->
+        <div class="row">
+            <div class="label">position</div>
+            <div class="slider" data-bind="slider: attemptedSliderPosition, sliderOptions: {min: 0, max: 70000, range: 'min', step: 156.25}"></div> 
+            <input data-bind="value: attemptedPosition, visible: positionEdit, hasFocus: positionEdit, returnKey: function () {}" />
+            <div class="resultHint" data-bind="visible: !positionEdit(), click: positionEditClick">
+                <span data-bind="text: wheel.positionFraction()"></span> in
+            </div>
+        </div>        
+        <!-- /ko -->
+        <div class="row">
+            <div class="label">offset</div>
+            <div class="slider" data-bind="slider: attemptedContactOffset, sliderOptions: {min: -0.3, max: 0.3, range: 'min', step: 0.01}"></div>
+            <input data-bind="value: attemptedContactOffset, visible: offsetEdit, hasFocus: offsetEdit, returnKey: function () {}" />
+            <div class="resultHint" data-bind="visible: !offsetEdit(), click: offsetEditClick">
+                <span data-bind="text: wheel.contactOffset()"></span> in
+            </div>
+        </div>
+        <div class="row">
+            <div class="label">weight on scale</div>
+            <!-- ko if: $parent.weightUnits() == 'oz' -->
+            <div class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 6, range: 'min', step: 0.01}"></div> 
+            <!-- /ko -->
+            <!-- ko if: $parent.weightUnits() == 'g' -->
+            <div class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 173, range: 'min', step: 0.01}"></div> 
+            <!-- /ko -->
+            <input data-bind="value: attemptedForce, visible: forceEdit, hasFocus: forceEdit, returnKey: function () {}" />
+            <div class="resultHint" data-bind="visible: !forceEdit(), click: forceEditClick">
+                <span data-bind="text: wheel.force()"></span>
+                <span data-bind="text: $parent.weightUnits"></span>
+            </div>
+        </div>
+        <!-- /ko -->
+        <div class="row">
+            <div class="title">Result</div>
+        </div>
+        <div>Total Weight: 
+            <span data-bind="text: car.actualWeight()"></span>
+            <span data-bind="text: weightUnits"></span>
+        </div>
+        <button type="button" class="reset" data-bind="click: reset">Reset</button>
+    </div>
+    <div class="car" data-bind="style: { width: car.pxWidth() + 'px', height: car.pxHeight() + 'px' }">
+        <div class="carBody" data-bind="style: { left: car.body.pxLeft() + 'px', width: car.body.pxWidth() + 'px', height: car.body.pxHeight() + 'px' }"></div>
+        <!-- ko foreach: car.wheels -->
+        <div class="wheel" data-bind="style: { top: pxTop() + 'px', left: pxLeft() + 'px', width: pxWidth() + 'px', height: pxHeight() + 'px' }"></div>        
+        <div class="wheelContact" data-bind="style: { top: pxTop() + 'px', left: pxContactLeft() + 'px', height: pxHeight() + 'px' }"></div>
+        <div class="axle" data-bind="style: { top: pxAxleTop() + 'px', left: pxAxleLeft() + 'px', width: pxAxleWidth() + 'px', height: pxAxleHeight() + 'px' }"></div>
+        <!-- /ko -->
+        <div class="carBodyComX" data-bind="style: { left: car.pxActualComX() + 'px', height: (car.body.pxHeight() + 50) + 'px', top: '0px' }"></div>
+        <div class="carBodyComY" data-bind="style: { top: car.pxActualComY() + 'px', left: car.body.pxLeft() + 'px', width: (car.body.pxWidth() + 50) + 'px' }"></div>
+        <div class="carBodyComLegend" data-bind="style: { top: (car.body.pxHeight() + 50) + 'px', left: (car.pxActualComX() - 20) + 'px' }">
+            <div class="legendTitle">COM X</div>
+            <div>
+                <span data-bind="text: car.comXOffCenter()"></span>
+                off center
+            </div>
+        </div>
+        <div class="carBodyComLegend" data-bind="style: { top: (car.pxActualComY() - 10) + 'px', left: (car.body.pxLeft() + car.body.pxWidth() + 50) + 'px' }">
+            <div class="legendTitle">COM Y</div>
+            <div>
+                <span data-bind="text: car.comYOffBackAxle()"></span>
+                in front of back axle
+            </div>
+        </div>
+        <div class="carBodyCenter" data-bind="style: { left: car.pxBodyCenter() + 'px', height: car.body.pxHeight() + 'px', top: '0px' }"></div>
+        <div class="carBodyBackAxle" data-bind="style: { top: car.pxBackAxlePosition() + 'px', left: car.body.pxLeft() + 'px', width: car.body.pxWidth() + 'px' }"></div>
+    </div>
+</div>
+</body>
+</html>

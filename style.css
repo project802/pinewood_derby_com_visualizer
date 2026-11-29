@@ -1,0 +1,107 @@
+h1 {
+    text-align: center;
+}
+.weightPlacement {
+    min-width: 610px;
+    position: relative;
+    text-align: center;
+}
+.weightPlacement .carInput {
+    display: inline-block;
+    width: 310px;
+    text-align: left;
+    vertical-align: top;
+}
+.weightPlacement .carInput .row {
+    padding-bottom: 5px;
+}
+.weightPlacement .carInput .row .title {
+    font-weight: 700;
+    padding-top: 5px;
+}
+.weightPlacement .carInput .row .label {
+    width: 125px;
+    display: inline-block;
+    font-weight: normal;
+}
+.weightPlacement .carInput .row input, .weightPlacement .carInput .row select {
+    width: 70px;
+}
+.weightPlacement .carInput .row .slider {
+    width: 90px;
+    display: inline-block;
+    margin-top: 5px;
+    margin-right: 10px
+}
+
+.weightPlacement .carInput .row .resultHint {
+    cursor: pointer;
+    display: inline-block;
+}
+
+.weightPlacement .carInput .row .resultHint:hover {
+    text-decoration: underline;
+}
+
+.weightPlacement .car {
+    display: inline-block;
+    position: relative;
+    width: 300px;
+}
+.weightPlacement .car .carBody {
+    position: absolute;
+    border: 2px solid #000;
+}
+.weightPlacement .car .wheel {
+    position: absolute;
+    background-color: #111;
+    z-index: 102;
+}
+.weightPlacement .car .wheelContact {
+    position: absolute;
+    background-color: #F33;
+    z-index: 103;
+    width: 1px;
+}
+.weightPlacement .car .axle {
+    position: absolute;
+    background-color: #999;
+    z-index: 101;
+}
+.weightPlacement .car .carBodyCenter {
+    position: absolute;
+    border-left: 1px dashed gray;
+    width: 0px;
+}
+.weightPlacement .car .carBodyBackAxle {
+    position: absolute;
+    border-top: 1px dashed gray;
+    height: 0px;
+}
+.weightPlacement .car .carBodyComX {
+    position: absolute;
+    border-left: 1px dashed red;
+    width: 0px;
+}
+.weightPlacement .car .carBodyComY {
+    position: absolute;
+    border-top: 1px dashed red;
+    height: 0px;
+}
+.weightPlacement .car .carBodyComLegend {
+    position: absolute;
+    padding: 5px;
+    width: 150px;
+    text-align: left;
+    background-color: #DFDFDF;
+}
+.weightPlacement .car .carBodyComLegend .legendTitle {
+    color: red;
+    font-weight: 700;
+}
+
+.weightPlacement .reset {
+     width: 100px;
+     padding: 5px;
+}
+}
