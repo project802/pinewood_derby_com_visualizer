@@ -1,97 +1,108 @@
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COM Visualizer</title>
 <script type='text/javascript' src="vendor/knockout-2.3.0.js"></script>
 <script type='text/javascript' src="code.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>COM Visualizer</h1>
-<div class="weightPlacement">
-    <div class="carInput">
-        <div class="row">
-            <div class="label">units</div>
-            <select data-bind="options: ['g','oz'], value: changeWeightUnits"></select>
+<main class="app">
+    <header class="pageHeader">
+        <div class="pageHeaderMark" aria-hidden="true"></div>
+        <div>
+            <div class="eyebrow">Pinewood derby</div>
+            <h1>COM Visualizer</h1>
+        </div>
+    </header>
+    <div class="weightPlacement">
+    <section class="carInput" aria-label="Car settings">
+        <div class="row unitsRow">
+            <div class="label">Weight units</div>
+            <select aria-label="Weight units" data-bind="options: ['g','oz'], value: changeWeightUnits"></select>
         </div>
         <div class="row">
-            <div class="title">Car body</div>
+            <div class="title">Car Body</div>
         </div>
         <div class="row">
-            <div class="label">width</div>
-            <input data-bind="value: car.body.attemptedWidth, valueUpdate: 'afterkeydown', returnKey: function () {}" /> in</div>
+            <div class="label">Width</div>
+            <div class="inputWithUnit"><input aria-label="Car body width in inches" data-bind="value: car.body.attemptedWidth, valueUpdate: 'afterkeydown', returnKey: function () {}" /><span>in</span></div></div>
         <div class="row">
-            <div class="label">length</div>
-            <input data-bind="value: car.body.attemptedHeight, valueUpdate: 'afterkeydown', returnKey: function () {}" /> in</div>
+            <div class="label">Length</div>
+            <div class="inputWithUnit"><input aria-label="Car body length in inches" data-bind="value: car.body.attemptedHeight, valueUpdate: 'afterkeydown', returnKey: function () {}" /><span>in</span></div></div>
         <div class="row">
             <div class="title">Wheels</div>
         </div>
         <div class="row">
-            <div class="label">wheel width</div>
-            <input type="range" class="slider" data-bind="slider: car.attemptedWheelWidth, sliderOptions: {min: 1, max: 7.5, step: 0.1}" />
-            <input data-bind="value: car.wheelWidth, visible: car.wheelWidthEdit, hasFocus: car.wheelWidthEdit, returnKey: function () {}" />
-            <div class="resultHint" data-bind="visible: !car.wheelWidthEdit(), click: car.wheelWidthEditClick">
+            <div class="label">Wheel width</div>
+            <input type="range" class="slider" aria-label="Wheel width" data-bind="slider: car.attemptedWheelWidth, sliderOptions: {min: 1, max: 7.5, step: 0.1}" />
+            <input aria-label="Wheel width in millimeters" data-bind="value: car.wheelWidth, visible: car.wheelWidthEdit, hasFocus: car.wheelWidthEdit, returnKey: function () {}" />
+            <button type="button" class="resultHint" title="Click to edit" data-bind="attr: { 'aria-label': 'Edit wheel width: ' + car.wheelWidth() + ' millimeters' }, visible: !car.wheelWidthEdit(), click: car.wheelWidthEditClick">
                 <span data-bind="text: car.wheelWidth()"></span> mm
-            </div>
+            </button>
         </div>
         <!-- ko foreach: { data: car.wheels, as: 'wheel' } -->
         <div class="row">
-            <div class="title" data-bind="text: wheel.title"></div>
+            <div class="title wheelTitle" data-bind="text: wheel.title"></div>
         </div>
         <!-- ko if: wheel.name == 'DFW' -->
         <div class="row">
-            <div class="label">side</div>
-            <select data-bind="options: ['left','right'], value: wheel.side">        </select>
+            <div class="label">Side</div>
+            <select aria-label="DFW side" data-bind="options: ['left','right'], value: wheel.side"></select>
         </div>
         <div class="row">
-            <div class="label">wheel base</div>        
-            <input type="range" class="slider" data-bind="slider: $parent.car.wheelBaseSlider, sliderOptions: {min: 0, max: 80000, step: 156.25}" />
-            <input data-bind="value: $parent.car.wheelBase, visible: $parent.car.wheelBaseEdit, hasFocus: $parent.car.wheelBaseEdit, returnKey: function () {}" />
-            <div class="resultHint" data-bind="visible: !$parent.car.wheelBaseEdit(), click: $parent.car.wheelBaseEditClick">
+            <div class="label">Wheel base</div>
+            <input type="range" class="slider" aria-label="Wheel base" data-bind="slider: $parent.car.wheelBaseSlider, sliderOptions: {min: 0, max: 80000, step: 156.25}" />
+            <input aria-label="Wheel base in inches" data-bind="value: $parent.car.wheelBase, visible: $parent.car.wheelBaseEdit, hasFocus: $parent.car.wheelBaseEdit, returnKey: function () {}" />
+            <button type="button" class="resultHint" title="Click to edit" data-bind="attr: { 'aria-label': 'Edit wheel base: ' + $parent.car.wheelBaseFraction() + ' inches' }, visible: !$parent.car.wheelBaseEdit(), click: $parent.car.wheelBaseEditClick">
                 <span data-bind="text: $parent.car.wheelBaseFraction()"></span> in
-            </div>
+            </button>
         </div>
         <!-- /ko -->
         <!-- ko if: wheel.name != 'DFW' -->
         <div class="row">
-            <div class="label">position</div>
-            <input type="range" class="slider" data-bind="slider: attemptedSliderPosition, sliderOptions: {min: 0, max: 70000, step: 156.25}" />
-            <input data-bind="value: attemptedPosition, visible: positionEdit, hasFocus: positionEdit, returnKey: function () {}" />
-            <div class="resultHint" data-bind="visible: !positionEdit(), click: positionEditClick">
+            <div class="label">Position</div>
+            <input type="range" class="slider" data-bind="attr: { 'aria-label': wheel.title + ' position' }, slider: attemptedSliderPosition, sliderOptions: {min: 0, max: 70000, step: 156.25}" />
+            <input data-bind="attr: { 'aria-label': wheel.title + ' position in inches' }, value: attemptedPosition, visible: positionEdit, hasFocus: positionEdit, returnKey: function () {}" />
+            <button type="button" class="resultHint" title="Click to edit" data-bind="attr: { 'aria-label': 'Edit ' + wheel.title + ' position: ' + wheel.positionFraction() + ' inches' }, visible: !positionEdit(), click: positionEditClick">
                 <span data-bind="text: wheel.positionFraction()"></span> in
-            </div>
+            </button>
         </div>        
         <!-- /ko -->
         <div class="row">
-            <div class="label">offset</div>
-            <input type="range" class="slider" data-bind="slider: attemptedContactOffset, sliderOptions: {min: -0.3, max: 0.3, step: 0.01}" />
-            <input data-bind="value: attemptedContactOffset, visible: offsetEdit, hasFocus: offsetEdit, returnKey: function () {}" />
-            <div class="resultHint" data-bind="visible: !offsetEdit(), click: offsetEditClick">
+            <div class="label">Offset</div>
+            <input type="range" class="slider" data-bind="attr: { 'aria-label': wheel.title + ' offset' }, slider: attemptedContactOffset, sliderOptions: {min: -0.3, max: 0.3, step: 0.01}" />
+            <input data-bind="attr: { 'aria-label': wheel.title + ' offset in inches' }, value: attemptedContactOffset, visible: offsetEdit, hasFocus: offsetEdit, returnKey: function () {}" />
+            <button type="button" class="resultHint" title="Click to edit" data-bind="attr: { 'aria-label': 'Edit ' + wheel.title + ' offset: ' + wheel.contactOffset() + ' inches' }, visible: !offsetEdit(), click: offsetEditClick">
                 <span data-bind="text: wheel.contactOffset()"></span> in
-            </div>
+            </button>
         </div>
         <div class="row">
-            <div class="label">weight on scale</div>
+            <div class="label">Weight on scale</div>
             <!-- ko if: $parent.weightUnits() == 'oz' -->
-            <input type="range" class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 6, step: 0.01}" />
+            <input type="range" class="slider" data-bind="attr: { 'aria-label': wheel.title + ' weight on scale' }, slider: attemptedForce, sliderOptions: {min: 0, max: 6, step: 0.01}" />
             <!-- /ko -->
             <!-- ko if: $parent.weightUnits() == 'g' -->
-            <input type="range" class="slider" data-bind="slider: attemptedForce, sliderOptions: {min: 0, max: 173, step: 0.01}" />
+            <input type="range" class="slider" data-bind="attr: { 'aria-label': wheel.title + ' weight on scale' }, slider: attemptedForce, sliderOptions: {min: 0, max: 173, step: 0.01}" />
             <!-- /ko -->
-            <input data-bind="value: attemptedForce, visible: forceEdit, hasFocus: forceEdit, returnKey: function () {}" />
-            <div class="resultHint" data-bind="visible: !forceEdit(), click: forceEditClick">
+            <input data-bind="attr: { 'aria-label': wheel.title + ' weight on scale' }, value: attemptedForce, visible: forceEdit, hasFocus: forceEdit, returnKey: function () {}" />
+            <button type="button" class="resultHint" title="Click to edit" data-bind="attr: { 'aria-label': 'Edit ' + wheel.title + ' weight on scale: ' + wheel.force() + ' ' + $parent.weightUnits() }, visible: !forceEdit(), click: forceEditClick">
                 <span data-bind="text: wheel.force()"></span>
                 <span data-bind="text: $parent.weightUnits"></span>
-            </div>
+            </button>
         </div>
         <!-- /ko -->
-        <div class="row">
-            <div class="title">Result</div>
+        <div class="result">
+            <div>
+                <div class="eyebrow">Total weight</div>
+                <div class="totalWeight"><span data-bind="text: car.actualWeight()"></span> <span data-bind="text: weightUnits"></span></div>
+            </div>
+            <button type="button" class="reset" data-bind="click: reset">Reset</button>
         </div>
-        <div>Total Weight: 
-            <span data-bind="text: car.actualWeight()"></span>
-            <span data-bind="text: weightUnits"></span>
-        </div>
-        <button type="button" class="reset" data-bind="click: reset">Reset</button>
-    </div>
+    </section>
+    <section class="visualization" aria-label="Center of mass visualization">
+        <div class="carViewport">
+        <div class="carStage" data-bind="style: { minHeight: (car.body.pxHeight() + 150) + 'px' }">
     <div class="car" data-bind="style: { width: car.pxWidth() + 'px', height: car.pxHeight() + 'px' }">
         <div class="carBody" data-bind="style: { left: car.body.pxLeft() + 'px', width: car.body.pxWidth() + 'px', height: car.body.pxHeight() + 'px' }"></div>
         <!-- ko foreach: car.wheels -->
@@ -118,6 +129,10 @@
         <div class="carBodyCenter" data-bind="style: { left: car.pxBodyCenter() + 'px', height: car.body.pxHeight() + 'px', top: '0px' }"></div>
         <div class="carBodyBackAxle" data-bind="style: { top: car.pxBackAxlePosition() + 'px', left: car.body.pxLeft() + 'px', width: car.body.pxWidth() + 'px' }"></div>
     </div>
+        </div>
+        </div>
+    </section>
 </div>
+</main>
 </body>
 </html>

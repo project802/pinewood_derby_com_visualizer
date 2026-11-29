@@ -89,8 +89,8 @@ function carViewModel(manifest) {
     };
     
     var dfw = new wheelViewModel(wheelManifest, "DFW", "DFW", "right", 5.625, 0.5);
-    var rbw = new wheelViewModel(wheelManifest, "Rear right", "RBW", "right", 0.625, 2.25);
-    var lbw = new wheelViewModel(wheelManifest, "Rear left", "LBW", "left", 0.625, 2.25);
+    var rbw = new wheelViewModel(wheelManifest, "Rear Right", "RBW", "right", 0.625, 2.25);
+    var lbw = new wheelViewModel(wheelManifest, "Rear Left", "LBW", "left", 0.625, 2.25);
     self.wheels = ko.observableArray([dfw, lbw, rbw]);
     
     self.reset = function () {
