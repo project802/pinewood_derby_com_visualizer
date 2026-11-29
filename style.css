@@ -38,6 +38,7 @@ button, select, input[type="range"] {
 
 .pageHeaderMark {
     display: grid;
+    flex-shrink: 0;
     place-items: center;
     width: 42px;
     height: 42px;
@@ -206,7 +207,7 @@ h1 {
     font-variant-numeric: tabular-nums;
 }
 
-.reset {
+.reset, .about {
     padding: 8px 14px;
     border: 1px solid #cadbd9;
     border-radius: 6px;
@@ -216,7 +217,13 @@ h1 {
     font-weight: 700;
 }
 
-.reset:hover {
+.about {
+    flex-shrink: 0;
+    margin-left: auto;
+    text-decoration: none;
+}
+
+.reset:hover, .about:hover {
     background: #e8f3f1;
 }
 
